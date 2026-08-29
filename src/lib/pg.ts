@@ -27,6 +27,7 @@ export async function runReadOnlyQuery(sql: string) {
   const client = await getPool().connect();
   try {
     await client.query("begin transaction read only");
+    await client.query("set local statement_timeout = 15000");
     const result = await client.query({ text: sql, rowMode: "array" });
     await client.query("commit");
     return {

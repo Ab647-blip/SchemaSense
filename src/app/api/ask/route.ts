@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { answerQuestion } from "@/agent/orchestrator";
+import { describeError } from "@/lib/errors";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -21,7 +22,7 @@ export async function POST(request: Request) {
     const result = await answerQuestion(question.trim());
     return NextResponse.json(result);
   } catch (err) {
-    const message = err instanceof Error ? err.message : "Unexpected error.";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("/api/ask failed", err);
+    return NextResponse.json({ error: describeError(err) }, { status: 500 });
   }
 }

@@ -23,6 +23,7 @@ export default function Home() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [loading, setLoading] = useState(false);
   const [openSql, setOpenSql] = useState<number | null>(null);
+  const nextId = useRef(0);
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
 
@@ -34,7 +35,7 @@ export default function Home() {
     const q = text.trim();
     if (!q || loading) return;
 
-    const id = Date.now();
+    const id = ++nextId.current;
     setQuestion("");
     setLoading(true);
     setTurns((prev) => [...prev, { id, question: q, pending: true }]);
@@ -51,7 +52,7 @@ export default function Home() {
           t.id === id
             ? res.ok
               ? { ...t, pending: false, answer: data.answer, sql: data.sql, rowCount: data.rowCount }
-              : { ...t, pending: false, error: data.error ?? "Something went wrong." }
+              : { ...t, pending: false, error: data.error || "Something went wrong." }
             : t
         )
       );
