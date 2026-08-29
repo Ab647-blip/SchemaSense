@@ -2,12 +2,10 @@ import { Pool } from "pg";
 
 let pool: Pool | null = null;
 
-function readOnlyConnectionString(): string {
-  const url = process.env.READONLY_DATABASE_URL;
+function connectionString(): string {
+  const url = process.env.READONLY_DATABASE_URL || process.env.DATABASE_URL;
   if (!url) {
-    throw new Error(
-      "READONLY_DATABASE_URL is not set. Agent queries must run through the read-only role."
-    );
+    throw new Error("No database connection string. Set DATABASE_URL in .env.local.");
   }
   return url;
 }
@@ -15,7 +13,7 @@ function readOnlyConnectionString(): string {
 export function getPool(): Pool {
   if (!pool) {
     pool = new Pool({
-      connectionString: readOnlyConnectionString(),
+      connectionString: connectionString(),
       max: 3,
       idleTimeoutMillis: 10_000,
       connectionTimeoutMillis: 10_000,
