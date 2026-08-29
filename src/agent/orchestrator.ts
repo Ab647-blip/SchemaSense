@@ -41,7 +41,11 @@ ${result}
 Rules:
 - Be direct and factual. Two or three sentences at most.
 - Use only the numbers and values present in the result.
-- If the result is empty, say that no matching rows were found.`;
+- Round long decimals to two places and format large numbers readably.
+- If the result is empty, say that no matching rows were found.
+- This system can only read data. Never state or imply that anything was
+  created, changed, deleted, or saved. If the question asked for a change,
+  say plainly that the agent can only read from the database.`;
 }
 
 function formatResult(fields: string[], rows: unknown[][]): string {
